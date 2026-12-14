@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+@source '../js';
+
+@source not '../../storage';
+
+@theme {
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --color-ink: #0a0a0a;
+    --color-lime: #c5f82a;
+    --color-line: #e2e2e2;
+    --color-muted: #5c5c5c;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+}
+
+.on-dark :focus-visible {
+    outline-color: var(--color-lime);
+}
+
+body {
+    @apply bg-white text-ink;
+}
+
+::selection {
+    @apply bg-ink text-lime;
+}
+
+p {
+    text-wrap: pretty;
+}
